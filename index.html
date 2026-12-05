@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090613">
+<title>Chiranth — Player One: The People&#39;s Favourite</title>
+<meta name="description" content="A neon arcade celebrating the guy who somehow becomes everyone&#39;s favourite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+
+:root{--bg:#090613;--panel:#171027;--ink:#f8f1ff;--muted:#c0b1d2;--accent:#ff4fd8;--accent2:#50e8ff;--line:#59316b}
+body{background:linear-gradient(135deg,#090613,#160b25 55%,#071523);color:var(--ink);font-family:Arial,sans-serif}
+.hero{background:radial-gradient(ellipse at center,#3a1555,#090613 65%);border-bottom:2px solid var(--accent);box-shadow:0 0 45px #ff4fd822}
+h1,.section h2{font-family:Arial Black,Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-shadow:3px 3px 0 #59205e}.eyebrow{color:#50e8ff}
+.card,.section,.letter{background:#171027;border:1px solid #59316b;box-shadow:0 0 22px #ff4fd81b;border-radius:4px}
+.photo-slot{border:2px dashed #50e8ff;background:#201535}
+@keyframes neon{50%{text-shadow:0 0 16px #ff4fd8,0 0 32px #50e8ff}}
+h1{animation:neon 3s infinite}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.75;font-size:16px}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:99}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:12px clamp(16px,5vw,64px);backdrop-filter:blur(18px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.12em;font-size:.78rem}nav a{text-decoration:none;color:var(--muted);font-size:.85rem;margin-left:16px}
+.hero{min-height:90vh;display:grid;place-items:center;text-align:center;padding:90px 22px 120px;position:relative}
+.hero-inner{max-width:900px;position:relative;z-index:2}.eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.25em;text-transform:uppercase}
+h1{font-size:clamp(3rem,9vw,7.5rem);line-height:1.02;margin:18px 0 24px}.hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:clamp(1.05rem,2vw,1.25rem)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.btn,.choice{border:1px solid var(--line);padding:12px 20px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;transition:.25s}
+.btn.primary{background:var(--accent);color:#08101d;border-color:transparent;font-weight:800}.btn:hover,.choice:hover{transform:translateY(-3px);box-shadow:0 8px 25px #0002}
+main{max-width:1050px;margin:auto;padding:20px clamp(16px,4vw,42px) 100px}
+.intro-panel{padding:30px;margin:-45px auto 70px;position:relative;z-index:3;max-width:850px;border-radius:20px}
+.section{padding:clamp(26px,5vw,55px);margin:38px 0;border-radius:18px;scroll-margin-top:85px}
+.chapter-label{font-size:.7rem;letter-spacing:.2em;font-weight:800;color:var(--accent);margin-bottom:16px}
+.section h2{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:0 0 22px}
+.section p,.letter p{font-size:1.08rem;max-width:75ch;white-space:normal}
+.chapter-foot{display:flex;justify-content:space-between;color:var(--muted);margin-top:30px;font-size:.8rem}
+.section:nth-of-type(even){transform:translateX(0)}.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:translateY(0)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}.card{padding:24px;border-radius:16px}.card h3{margin:8px 0}.card p{color:var(--muted);font-size:.95rem}.award-icon{font-size:1.8rem;color:var(--accent)}
+.section-heading{font-size:clamp(2rem,5vw,3.3rem);line-height:1.1;margin:10px 0 14px}.muted{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
+.photo-slot{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;border-radius:16px;overflow:hidden;text-align:center;padding:18px;cursor:pointer;transition:.25s}
+.photo-slot:hover{transform:translateY(-4px) rotate(-.5deg)}.photo-slot input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:4}
+.photo-slot img{display:none;width:100%;height:220px;object-fit:cover;border-radius:10px}.photo-slot.has-image img{display:block}.photo-slot.has-image .photo-placeholder{display:none}
+.photo-placeholder{display:flex;flex-direction:column;gap:8px;color:var(--muted)}.photo-placeholder b{color:var(--accent);font-size:1.05rem}.photo-caption{display:block;margin-top:10px;font-size:.85rem;color:var(--muted);outline:none;z-index:5}
+.letter{padding:clamp(28px,6vw,65px);border-radius:20px;margin:45px 0}.letter h2{font-size:clamp(2rem,5vw,3.6rem);margin-top:0}.letter-sign{font-family:Georgia,serif;font-style:italic;font-size:1.5rem;color:var(--accent);margin-top:30px}
+.quiz-box{padding:28px;border-radius:20px;background:var(--panel);border:1px solid var(--line)}.choices{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.choice.selected{background:var(--accent);color:#08101d;border-color:transparent}#quiz-result{min-height:50px;color:var(--accent);font-weight:700}
+footer{text-align:center;padding:65px 20px 90px;border-top:1px solid var(--line);color:var(--muted)}footer strong{display:block;font-size:clamp(1.7rem,4vw,3rem);color:var(--ink);margin-bottom:10px}
+.top-link{position:fixed;bottom:20px;right:20px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:48px;height:48px;z-index:40}
+.music-panel{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.music-panel input{max-width:220px}
+@media(max-width:640px){nav{padding:10px 14px}nav .navlinks a{margin-left:8px;font-size:.75rem}.hero{min-height:80vh;padding-top:70px}.intro-panel{margin-top:-28px}.section{margin:24px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav><div class="brand">CHIRANTH · A WORLD MADE FOR YOU</div><div class="navlinks"><a href="#chapters">Explore</a><a href="#photos">Photos</a><a href="#letter">Letter</a></div></nav>
+<header class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">A PERSONAL WORLD · CREATED WITH APPRECIATION</div>
+  <h1>Player One: The People&#39;s Favourite</h1>
+  <p>A neon arcade celebrating the guy who somehow becomes everyone&#39;s favourite.</p>
+  <div class="actions"><a class="btn primary" href="#begin">Enter your world ✦</a><button class="btn" id="surprise">A little surprise</button></div>
+ </div>
+</header>
+<main>
+ <section class="intro-panel card" id="begin"><div class="chapter-label">A NOTE BEFORE YOU EXPLORE</div><p>INSERT COIN. PLAYER ONE HAS ENTERED. Charisma levels: suspiciously high. Crowd approval: unlocked. This arcade is dedicated to a guy who has a way of being everyone&#39;s favourite.</p><p class="muted">Take your time. There are chapters, little discoveries, photo spaces and a letter waiting near the end.</p></section>
+ <section class="section reveal" id="chapters"><div class="chapter-label">YOUR STORY · THE CHAPTERS</div><h2 class="section-heading">Take the long way through.</h2><p class="muted">This isn't meant to be rushed. Each chapter holds a different thought, and the final letter is worth reaching.</p></section>
+ 
+        <section class="section reveal" id="chapter-1">
+          <div class="chapter-label">CHAPTER 01 · CHIRANTH</div>
+          <h2>Press start</h2>
+          <p>Welcome to the arcade. There are no difficult controls, no complicated rules and no need to prove anything. Just explore the levels, collect the achievements and accept that this entire machine has been built to appreciate you.</p>
+          <div class="chapter-foot"><span>✦</span><span>01 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-2">
+          <div class="chapter-label">CHAPTER 02 · CHIRANTH</div>
+          <h2>The people&#39;s favourite effect</h2>
+          <p>Some people have a presence that makes them easy to like. They become familiar faces, bring a certain energy and seem to fit into different groups. You have that kind of reputation in the way I see you: kind of everyone&#39;s favourite, and a genuinely attractive guy.</p>
+          <div class="chapter-foot"><span>✦</span><span>02 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-3">
+          <div class="chapter-label">CHAPTER 03 · CHIRANTH</div>
+          <h2>Charisma is not a button</h2>
+          <p>It is easy to make a website say someone is popular. It is harder to describe the little things that make people enjoy someone&#39;s company. A good presence, confidence, approachability and the way a person carries themselves all play a part. This level is a nod to the impression you make.</p>
+          <div class="chapter-foot"><span>✦</span><span>03 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-4">
+          <div class="chapter-label">CHAPTER 04 · CHIRANTH</div>
+          <h2>Achievement unlocked: crowd favourite</h2>
+          <p>You have unlocked a rare achievement. Requirements: be memorable, be someone people enjoy having around, and somehow make the lobby feel less empty when you enter. Reward: an imaginary trophy and unlimited bragging rights.</p>
+          <div class="chapter-foot"><span>✦</span><span>04 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-5">
+          <div class="chapter-label">CHAPTER 05 · CHIRANTH</div>
+          <h2>The leaderboard of good qualities</h2>
+          <p>Rank one: presence. Rank two: charm. Rank three: being easy to remember. Rank four: making a good impression. This leaderboard is not competitive; there is no need to defeat anyone. It is simply a playful way to celebrate the qualities people notice.</p>
+          <div class="chapter-foot"><span>✦</span><span>05 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-6">
+          <div class="chapter-label">CHAPTER 06 · CHIRANTH</div>
+          <h2>Bonus round: choose your title</h2>
+          <p>Pick a title from the cards: The Charisma Machine, The Social Legend, The People&#39;s Favourite, or The Main Character Entrance. Each one unlocks a different compliment. There is no wrong answer, except pretending you didn&#39;t enjoy the attention.</p>
+          <div class="chapter-foot"><span>✦</span><span>06 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-7">
+          <div class="chapter-label">CHAPTER 07 · CHIRANTH</div>
+          <h2>Beyond the scoreboard</h2>
+          <p>A person is more than how many people know them or how attractive they look. What lasts is how they treat people, the moments they create and the kind of presence they bring. This arcade celebrates the visible charm, but the real value of a person is always bigger than a leaderboard.</p>
+          <div class="chapter-foot"><span>✦</span><span>07 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-8">
+          <div class="chapter-label">CHAPTER 08 · CHIRANTH</div>
+          <h2>A note from me</h2>
+          <p>Chiranth, I wanted to make something that feels as lively as the image I have of you: someone who is kind of everyone&#39;s favourite and has that attractive, memorable presence. This is a playful tribute, not a ranking against anyone else. Keep being someone people enjoy having around, and don&#39;t forget that the person behind the reputation matters too.</p>
+          <div class="chapter-foot"><span>✦</span><span>08 / 09</span></div>
+        </section>
+        <section class="section reveal" id="chapter-9">
+          <div class="chapter-label">CHAPTER 09 · CHIRANTH</div>
+          <h2>GAME COMPLETE</h2>
+          <p>You cleared the arcade. Your final score is: appreciated. Your reward is this reminder that you make an impression, and that is worth celebrating.</p>
+          <div class="chapter-foot"><span>✦</span><span>09 / 09</span></div>
+        </section>
+ <section class="section reveal" id="awards"><div class="chapter-label">THE HONOURS WALL</div><h2 class="section-heading">A few titles you have earned.</h2><p class="muted">These are playful, personal and awarded with genuine appreciation.</p><div class="grid"><div class="award card"><span class="award-icon">✦</span><h3>People&#39;s Favourite</h3><p>Officially unofficial. Personally awarded. Permanently appreciated.</p></div><div class="award card"><span class="award-icon">✦</span><h3>Main Character Entrance</h3><p>Officially unofficial. Personally awarded. Permanently appreciated.</p></div><div class="award card"><span class="award-icon">✦</span><h3>Charisma Machine</h3><p>Officially unofficial. Personally awarded. Permanently appreciated.</p></div><div class="award card"><span class="award-icon">✦</span><h3>Lobby Energy +100</h3><p>Officially unofficial. Personally awarded. Permanently appreciated.</p></div></div></section>
+ <section class="section reveal" id="quiz"><div class="chapter-label">INTERACTIVE DETOUR</div><h2 class="section-heading">Choose your emblem.</h2><p class="muted">Pick the one that feels most like you. There is no wrong answer.</p><div class="quiz-box"><div class="choices"><button class="choice" data-choice="0">Neon social legend</button><button class="choice" data-choice="1">The main-character entrance</button><button class="choice" data-choice="2">A high-score charisma machine</button></div><div id="quiz-result">Your emblem is waiting to be chosen.</div></div></section>
+ <section class="section reveal" id="photos"><div class="chapter-label">YOUR PERSONAL PHOTO WALL</div><h2 class="section-heading">Some spaces for our pictures.</h2><p class="muted">These frames are waiting for your photos. Tap any frame to add a picture from your device. Captions can be edited too. Photos are previewed locally in your browser and are not uploaded anywhere.</p><div class="gallery">
+ <section class="letter reveal" id="letter"><div class="chapter-label">A LETTER · PLEASE READ THIS PART</div><h2>Something I wanted you to know.</h2><p>Chiranth, I wanted to make something that feels as lively as the image I have of you: someone who is kind of everyone&#39;s favourite and has that attractive, memorable presence. This is a playful tribute, not a ranking against anyone else. Keep being someone people enjoy having around, and don&#39;t forget that the person behind the reputation matters too.</p><p>You cleared the arcade. Your final score is: appreciated. Your reward is this reminder that you make an impression, and that is worth celebrating.</p><div class="letter-sign">— From your friend, saiii</div></section>
+</main>
+<footer><strong>GAME COMPLETE. Friendship appreciation unlocked. Thanks for being you.</strong><span>Made with time, thought and appreciation. · Chiranth</span><p><a href="#begin">Return to the beginning ↑</a></p></footer>
+<button class="top-link" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
+<script>
+const progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max?scrollY/max*100:0)+'%'});
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.photo-slot input').forEach(input=>input.addEventListener('change',e=>{
+ const file=e.target.files[0];if(!file)return;const slot=e.target.closest('.photo-slot');const img=slot.querySelector('img');const old=img.dataset.url;if(old)URL.revokeObjectURL(old);const url=URL.createObjectURL(file);img.src=url;img.dataset.url=url;slot.classList.add('has-image');
+}));
+document.querySelectorAll('.choice').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.choice').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');
+ const responses=["Neon social legend", "The main-character entrance", "A high-score charisma machine"];document.getElementById('quiz-result').textContent='Your emblem: '+responses[Number(btn.dataset.choice)]+'. A fitting choice for someone worth celebrating.';
+}));
+document.getElementById('surprise').addEventListener('click',()=>{
+ const messages=["GAME COMPLETE. Friendship appreciation unlocked. Thanks for being you.", "You are appreciated more than a quick message can say.", "This little world exists because you matter."];
+ alert(messages[Math.floor(Math.random()*messages.length)]);
+});
+const audio=document.getElementById('audio'),musicFile=document.getElementById('musicFile'),musicStatus=document.getElementById('musicStatus');
+musicFile.addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;audio.src=URL.createObjectURL(file);musicStatus.textContent=file.name;audio.play().catch(()=>musicStatus.textContent='Press Play / Pause to start');});
+document.getElementById('playMusic').addEventListener('click',()=>{if(!audio.src){musicStatus.textContent='Choose an audio file first';return}if(audio.paused)audio.play();else audio.pause();});
+</script>
+</body></html>
